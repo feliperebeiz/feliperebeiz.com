@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felipe Rebeiz · Libros</title>
+<meta name="description" content="Felipe Rebeiz, autor de «La Unión» y «La casa de Karina». Memorias en escenas breves. Suscríbete gratis y encuentra sus libros en Amazon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, sereno, como la solapa de un libro de memorias.
+   IDEA: la página se comporta como la cubierta y la solapa de sus libros.
+   PICTURE: la ilustración de «Las bicicletas» a todo lo ancho, fundiéndose en el papel.
+   COLOUR and TYPE: papel crema, tinta café, rojo ladrillo de los títulos de las portadas, naranja del atardecer de Karina; EB Garamond + Inter.
+   LAYOUT: ilustración arriba, nombre y suscripción debajo, los dos libros lado a lado, reseña y pie. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7efe2,#1c140e);--paper:light-dark(#fffaf1,#271c14);
+--ink:light-dark(#2a170c,#f1e4d2);--soft:light-dark(#6e5444,#c7b29c);
+--brick:light-dark(#6b2a12,#e9a47a);--sun:light-dark(#d9762b,#f0a15a);
+--line:light-dark(#e3d3bc,#3d2d21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.hero{position:relative;height:clamp(260px,46vw,520px);background:url(hero.jpg) center 62%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,var(--bg) 98%)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,18px)}
+.intro{position:relative;margin-top:clamp(-90px,-7vw,-40px);text-align:center}
+h1{font-weight:500;font-size:clamp(40px,6.5vw,64px);line-height:1.05;margin:0;color:var(--brick);text-wrap:balance}
+.lede{font-style:italic;font-size:clamp(19px,2.2vw,22px);color:var(--soft);margin:12px auto 0;max-width:34em;text-wrap:balance}
+.sub{margin:34px auto 0;max-width:620px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px clamp(18px,4vw,34px);box-shadow:0 10px 30px -18px rgba(60,30,10,.35)}
+.sub h2{font-weight:500;font-size:28px;line-height:1.15;margin:0 0 6px}
+.sub p{margin:0 0 16px;color:var(--soft)}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 220px;font:16px Inter,system-ui,sans-serif;padding:0 14px;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--brick);color:light-dark(#fff8ee,#1c140e);font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--brick);border:1.5px solid var(--brick);height:44px;padding:0 16px;font-size:14px}
+.small{font:13px/1.5 Inter,system-ui,sans-serif;color:var(--soft);margin-top:12px}
+.books{padding:clamp(40px,6vw,72px) 0 10px}
+.books>h2{text-align:center;font-weight:500;font-size:clamp(30px,4vw,40px);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,44px)}
+.book{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:20px;align-items:start}
+.book img{width:100%;height:auto;border-radius:4px;box-shadow:0 14px 24px -12px rgba(40,20,5,.55),0 2px 4px rgba(40,20,5,.2)}
+.book h3{font-weight:500;font-size:28px;line-height:1.1;margin:0;color:var(--brick)}
+.book .st{font-style:italic;color:var(--soft);margin:2px 0 10px}
+.book p{margin:0 0 14px;font-size:17px}
+.tag{display:inline-block;font:600 12px Inter,system-ui,sans-serif;background:var(--sun);color:#2a170c;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.stores{display:flex;flex-wrap:wrap;gap:8px}
+.review{margin:clamp(40px,6vw,64px) auto 0;max-width:640px;text-align:center;border-top:1px solid var(--line);padding-top:36px}
+.review h2{font-weight:500;font-size:28px;margin:0 0 6px}
+.review p{color:var(--soft);margin:0 0 18px}
+footer{margin-top:56px;padding:28px 0 40px;text-align:center;font:14px/1.7 Inter,system-ui,sans-serif;color:var(--soft);border-top:1px solid var(--line)}
+footer a{color:var(--brick)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.book{grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px}.book h3{font-size:24px}}
+@media(prefers-reduced-motion:no-preference){.hero{animation:rise 1.6s ease-out both}@keyframes rise{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="hero" role="img" aria-label="Ilustración: un niño en bicicleta por un camino junto a una tapia, con la casa al fondo"></div>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Felipe Rebeiz</h1>
+    <p class="lede">Memorias en escenas breves: anécdotas, crónicas y aventuras de mi vida.</p>
+
+    <div class="sub" id="suscribirse">
+      <h2>Recibe cada escena en tu correo</h2>
+      <p>Escribo en Substack. Es gratis: dejas tu correo y te llega cada escena nueva.</p>
+      <form id="f">
+        <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" aria-label="Tu correo electrónico">
+        <a class="btn" id="go" href="https://www.feliperebeiz.com/subscribe">Suscribirme</a>
+      </form>
+      <div class="small">Se abre mi Substack para confirmar. Puedes darte de baja cuando quieras.</div>
+    </div>
+  </section>
+
+  <section class="books" id="libros">
+    <h2>Mis libros</h2>
+    <div class="grid">
+      <article class="book">
+        <img src="karina.jpg" alt="Portada de «La casa de Karina»" width="560" height="896">
+        <div>
+          <span class="tag">Nuevo</span>
+          <h3>La casa de Karina</h3>
+          <div class="st">Nueve escenas</div>
+          <p>Bogotá, principios de los 80. Una casa blanca arriba en una loma, bicicletas tiradas en el camino que nadie se llevaba, música clásica todo el día y la casa donde empezó todo.</p>
+          <div class="small" style="margin:0 0 10px">Muy pronto en Amazon, en eBook Kindle y tapa blanda.</div>
+          <div class="stores"><a class="btn ghost" href="https://www.feliperebeiz.com/subscribe">Avísame cuando salga</a></div>
+        </div>
+      </article>
+      <article class="book">
+        <img src="launion.jpg" alt="Portada de «La Unión»" width="560" height="830">
+        <div>
+          <h3>La Unión</h3>
+          <div class="st">Siete escenas</div>
+          <p>Principios de los 90. A los once años, después de perder a su papá y a su hermano, un niño encuentra en La Unión el único lugar donde siente paz.</p>
+          <div class="small" style="margin:0 0 10px">eBook Kindle y tapa blanda. Elige tu tienda de Amazon:</div>
+          <div class="stores">
+            <a class="btn ghost" href="https://www.amazon.es/dp/B0HSSSL76J">España</a>
+            <a class="btn ghost" href="https://www.amazon.com/dp/B0HSSSL76J">EE. UU.</a>
+            <a class="btn ghost" href="https://www.amazon.com.mx/dp/B0HSSSL76J">México</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="review">
+    <h2>¿Acabas de leer uno de mis libros?</h2>
+    <p>Una reseña en Amazon, aunque sea de una línea, ayuda a que otros lectores lo encuentren. Te lo agradezco de verdad.</p>
+    <a class="btn" href="https://www.amazon.es/review/create-review?asin=B0HSSSL76J">Escribir una reseña de «La Unión»</a>
+  </section>
+</main>
+
+<footer>
+  <div><a href="https://www.feliperebeiz.com">Substack: feliperebeiz.com</a> · en la app de Substack, <a href="https://substack.com/@rebeiz">@rebeiz</a></div>
+  <div>© 2026 Felipe Rebeiz</div>
+</footer>
+
+<script>
+{
+  const e=document.getElementById('email'),go=document.getElementById('go'),f=document.getElementById('f');
+  const base='https://www.feliperebeiz.com/subscribe';
+  const upd=()=>{const v=e.value.trim();go.href=v?base+'?email='+encodeURIComponent(v):base};
+  e.addEventListener('input',upd);
+  f.addEventListener('submit',ev=>{ev.preventDefault();upd();go.click()});
+}
+</script>
+</body>
+</html>
