@@ -1,0 +1,73 @@
+/* VOICE: tierno, sereno, como la solapa de un libro de memorias.
+   IDEA: la página se comporta como la cubierta y la solapa de sus libros.
+   PICTURE: la ilustración de «Las bicicletas» a todo lo ancho, fundiéndose en el papel.
+   COLOUR and TYPE: papel crema, tinta café, rojo ladrillo de los títulos de las portadas, naranja del atardecer de Karina; EB Garamond + Inter.
+   LAYOUT: ilustración arriba, nombre y suscripción debajo, los dos libros lado a lado, reseña y pie. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7efe2,#1c140e);--paper:light-dark(#fffaf1,#271c14);
+--ink:light-dark(#2a170c,#f1e4d2);--soft:light-dark(#6e5444,#c7b29c);
+--brick:light-dark(#6b2a12,#e9a47a);--sun:light-dark(#d9762b,#f0a15a);
+--line:light-dark(#e3d3bc,#3d2d21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.hero{position:relative;height:clamp(260px,46vw,520px);background:url(/hero.jpg) center 62%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,var(--bg) 98%)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,18px)}
+.intro{position:relative;margin-top:clamp(-90px,-7vw,-40px);text-align:center}
+h1{font-weight:500;font-size:clamp(40px,6.5vw,64px);line-height:1.05;margin:0;color:var(--brick);text-wrap:balance}
+.lede{font-style:italic;font-size:clamp(19px,2.2vw,22px);color:var(--soft);margin:12px auto 0;max-width:34em;text-wrap:balance}
+.sub{margin:34px auto 0;max-width:620px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px clamp(18px,4vw,34px);box-shadow:0 10px 30px -18px rgba(60,30,10,.35)}
+.sub h2{font-weight:500;font-size:28px;line-height:1.15;margin:0 0 6px}
+.sub p{margin:0 0 16px;color:var(--soft)}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 220px;font:16px Inter,system-ui,sans-serif;padding:0 14px;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--brick);color:light-dark(#fff8ee,#1c140e);font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--brick);border:1.5px solid var(--brick);height:44px;padding:0 16px;font-size:14px}
+.small{font:13px/1.5 Inter,system-ui,sans-serif;color:var(--soft);margin-top:12px}
+.books{padding:clamp(40px,6vw,72px) 0 10px}
+.books>h2{text-align:center;font-weight:500;font-size:clamp(30px,4vw,40px);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,44px);max-width:760px;margin:0 auto}
+.book{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:20px;align-items:start}
+.book img{width:100%;height:auto;border-radius:4px;box-shadow:0 14px 24px -12px rgba(40,20,5,.55),0 2px 4px rgba(40,20,5,.2)}
+.book h3{font-weight:500;font-size:28px;line-height:1.1;margin:0;color:var(--brick)}
+.book .st{font-style:italic;color:var(--soft);margin:2px 0 10px}
+.book p{margin:0 0 14px;font-size:17px}
+.tag{display:inline-block;font:600 12px Inter,system-ui,sans-serif;background:var(--sun);color:#2a170c;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.stores{display:flex;flex-wrap:wrap;gap:8px}
+.review{margin:clamp(40px,6vw,64px) auto 0;max-width:640px;text-align:center;border-top:1px solid var(--line);padding-top:36px}
+.review h2{font-weight:500;font-size:28px;margin:0 0 6px}
+.review p{color:var(--soft);margin:0 0 18px}
+footer{margin-top:56px;padding:28px 0 40px;text-align:center;font:14px/1.7 Inter,system-ui,sans-serif;color:var(--soft);border-top:1px solid var(--line)}
+footer a{color:var(--brick)}
+
+@media(max-width:420px){.book{grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px}.book h3{font-size:24px}}
+@media(prefers-reduced-motion:no-preference){.hero{animation:rise 1.6s ease-out both}@keyframes rise{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}}
+
+.book h3 a{text-decoration:none}
+.more{display:inline-block;margin-top:14px;font:600 14px Inter,system-ui,sans-serif;color:var(--brick)}
+.stores.center{justify-content:center}
+.page{padding-top:28px}
+.crumb{font:13px Inter,system-ui,sans-serif;color:var(--soft);margin-bottom:22px}
+.crumb a{color:var(--brick)}
+.detail{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:start}
+.detail .cover{width:100%;height:auto;border-radius:4px;box-shadow:0 18px 30px -14px rgba(40,20,5,.6),0 2px 4px rgba(40,20,5,.2)}
+.detail h1{text-align:left;margin-bottom:4px}
+.detail .st{font-style:italic;color:var(--soft);margin:0 0 18px;font-size:19px}
+.detail p{margin:0 0 14px}
+.buy{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.scenes{max-width:640px;margin:clamp(40px,6vw,64px) auto 0}
+.scenes h2,.others h2{font-weight:500;font-size:clamp(26px,3.4vw,32px);margin:0 0 6px;text-align:center}
+.scenes .small{text-align:center;margin:0 0 16px}
+.scenes ol{margin:0;padding-left:1.6em;font-size:19px;line-height:1.9}
+.scenes a{color:var(--brick)}
+.others{margin-top:clamp(40px,6vw,64px);text-align:center}
+.minis{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:18px}
+.mini{width:130px;text-decoration:none;color:var(--ink)}
+.mini img{width:100%;height:auto;border-radius:3px;box-shadow:0 10px 18px -10px rgba(40,20,5,.55)}
+.mini span{display:block;margin-top:8px;font-size:17px}
+@media(max-width:640px){.detail{grid-template-columns:minmax(0,1fr)}.detail .cover{max-width:220px;margin:0 auto}}
+.book .stores{gap:6px}
+.book .btn.ghost{height:36px;padding:0 12px;font-size:13px}
