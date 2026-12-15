@@ -4,10 +4,10 @@
    COLOUR and TYPE: papel crema, tinta café, rojo ladrillo de los títulos de las portadas, naranja del atardecer de Karina; EB Garamond + Inter.
    LAYOUT: ilustración arriba, nombre y suscripción debajo, los dos libros lado a lado, reseña y pie. */
 :root{color-scheme:light dark;
---bg:light-dark(#f7efe2,#1c140e);--paper:light-dark(#fffaf1,#271c14);
---ink:light-dark(#2a170c,#f1e4d2);--soft:light-dark(#6e5444,#c7b29c);
+--bg:light-dark(#ffffff,#161616);--paper:light-dark(#f6f6f5,#202020);
+--ink:light-dark(#1e1e1e,#ededed);--soft:light-dark(#5e5e5e,#b5b5b5);
 --brick:light-dark(#6b2a12,#e9a47a);--sun:light-dark(#d9762b,#f0a15a);
---line:light-dark(#e3d3bc,#3d2d21)}
+--line:light-dark(#e6e6e6,#333)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
@@ -71,3 +71,21 @@ footer a{color:var(--brick)}
 @media(max-width:640px){.detail{grid-template-columns:minmax(0,1fr)}.detail .cover{max-width:220px;margin:0 auto}}
 .book .stores{gap:6px}
 .book .btn.ghost{height:36px;padding:0 12px;font-size:13px}
+
+
+/* Cabecera de autor (15 dic 2026): fondo blanco, foto completa, serie con portadas del mismo tamaño */
+.top{background:var(--bg);padding:clamp(34px,6vw,64px) max(5vw,18px) clamp(20px,3vw,32px)}
+.top-in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.me{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;box-shadow:0 16px 34px -20px rgba(0,0,0,.45)}
+.top h1{text-align:left}
+.top .lede{margin:10px 0 0;text-align:left}
+.saga{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:24px 0 12px}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);max-width:520px}
+.shelf img{display:block;width:100%;aspect-ratio:2/3;height:auto;object-fit:cover;border-radius:3px;box-shadow:0 12px 20px -12px rgba(0,0,0,.5);transition:transform .2s}
+.shelf a:hover img{transform:translateY(-4px)}
+.intro{margin-top:0}
+.book img,.mini img,.detail .cover{aspect-ratio:2/3;object-fit:cover}
+@media(max-width:640px){.top-in{grid-template-columns:minmax(0,1fr);text-align:center}.me{max-width:220px;margin:0 auto}.top h1,.top .lede{text-align:center}.shelf{margin:0 auto}}
+.about{max-width:640px;margin:clamp(40px,6vw,64px) auto 0;border-top:1px solid var(--line);padding-top:36px}
+.about h2{font-weight:500;font-size:clamp(28px,3.6vw,34px);margin:0 0 14px;text-align:center}
+.about p{margin:0 0 14px;font-size:19px}
