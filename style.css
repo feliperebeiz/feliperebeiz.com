@@ -92,3 +92,11 @@ footer a{color:var(--brick)}
 .bios{margin-top:18px}.bio{margin:0 0 10px;font-size:18px;line-height:1.55;text-align:left}
 .top-in{align-items:start}
 @media(max-width:640px){.bio{text-align:left}}
+.store-pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:4px 0 18px;font:14px Inter,system-ui,sans-serif;color:var(--soft)}
+.store-pick button{font:600 13px Inter,system-ui,sans-serif;padding:8px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.store-pick button[aria-pressed=true]{border-color:var(--brick);background:var(--brick);color:#fff}
+.rate{display:grid;gap:10px;max-width:420px;margin:0 auto}
+.rate-btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 18px;border-radius:12px;background:var(--brick);color:#fff;text-decoration:none;font:600 16px Inter,system-ui,sans-serif}
+.rate-btn .stars{color:#f5c04a;letter-spacing:2px;font-size:18px}
+.rate-btn:hover{filter:brightness(1.1)}
+.rate-link{margin-left:14px}
