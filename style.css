@@ -100,3 +100,12 @@ footer a{color:var(--brick)}
 .rate-btn .stars{color:#f5c04a;letter-spacing:2px;font-size:18px}
 .rate-btn:hover{filter:brightness(1.1)}
 .rate-link{margin-left:14px}
+
+/* Botón de idioma (23 dic 2026) */
+.lang{display:flex;justify-content:flex-end;max-width:1040px;margin:0 auto;padding:16px max(5vw,18px) 0;font:600 14px Inter,system-ui,sans-serif}
+.lang a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--brick);color:var(--brick);text-decoration:none}
+.lang a:first-child{border-radius:99px 0 0 99px;border-right:0}
+.lang a:last-child{border-radius:0 99px 99px 0}
+.lang a[aria-current]{background:var(--brick);color:light-dark(#fff8ee,#1c140e)}
+.lang a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.lang+.top{padding-top:clamp(18px,3vw,32px)}
